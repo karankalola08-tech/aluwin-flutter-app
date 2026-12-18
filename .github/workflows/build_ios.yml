@@ -25,7 +25,7 @@ jobs:
         run: flutter pub get
 
       - name: Build iOS Release (Unsigned IPA)
-        run: flutter build ios --release --no-codesign
+        run: flutter build ios --release --no-codesign --no-swift-pm
 
       - name: Package IPA
         run: |
