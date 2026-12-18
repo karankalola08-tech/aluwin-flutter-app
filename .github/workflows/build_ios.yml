@@ -21,9 +21,6 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Ensure Project Files Exist
-        run: flutter create --platforms=android,ios --overwrite .
-
       - name: Install Dependencies
         run: flutter pub get
 
@@ -60,9 +57,6 @@ jobs:
         with:
           channel: 'stable'
           cache: true
-
-      - name: Ensure Project Files Exist
-        run: flutter create --platforms=android,ios --overwrite .
 
       - name: Install Dependencies
         run: flutter pub get
