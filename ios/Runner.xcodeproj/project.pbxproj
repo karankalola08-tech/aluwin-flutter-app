@@ -80,6 +80,7 @@
 				7A1A4D0F1506C918002E0B91 /* Release.xcconfig */,
 				97C146F51CF9000F007C117D /* Generated.xcconfig */,
 			);
+			name = Flutter;
 			path = Flutter;
 			sourceTree = "<group>";
 		};
