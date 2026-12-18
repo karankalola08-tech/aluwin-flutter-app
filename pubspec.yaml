@@ -1,0 +1,39 @@
+name: flutter_aluwin_app
+description: "Aluwin Solution - Construction & Site Management App with Camera GPS Watermark, Attendance, Hardware Dispatch & Reports"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  camera: ^0.10.5+9
+  geolocator: ^10.1.0
+  geocoding: ^2.1.1
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  path_provider: ^2.1.2
+  cloud_firestore: ^4.15.5
+  firebase_core: ^2.27.0
+  shared_preferences: ^2.2.2
+  intl: ^0.19.0
+  share_plus: ^7.2.1
+  pdf: ^3.10.7
+  printing: ^5.11.1
+  excel: ^4.0.0
+  permission_handler: ^11.3.0
+  image: ^4.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  swift-package-manager: false
+  assets:
+    - assets/images/
