@@ -25,6 +25,7 @@ if (flutterVersionName == null) {
 android {
     namespace "com.example.flutter_aluwin_app"
     compileSdk 34
+    ndkVersion flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -45,8 +46,7 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled false
-            isShrinkResources false
+            signingConfig signingConfigs.debug
         }
     }
 }
