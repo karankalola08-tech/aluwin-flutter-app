@@ -1,7 +1,7 @@
 pluginManagement {
     def flutterSdkPath = {
         def properties = new Properties()
-        def propertiesFile = rootProject.file('local.properties')
+        def propertiesFile = new File(rootDir, 'local.properties')
         if (propertiesFile.exists()) {
             propertiesFile.withReader('UTF-8') { reader ->
                 properties.load(reader)
