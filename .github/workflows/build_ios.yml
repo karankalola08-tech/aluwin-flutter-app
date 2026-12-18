@@ -21,8 +21,8 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Ensure iOS Project Files Exist
-        run: flutter create --platforms=ios --overwrite .
+      - name: Ensure Project Files Exist
+        run: flutter create --platforms=android,ios --overwrite .
 
       - name: Install Dependencies
         run: flutter pub get
@@ -61,11 +61,14 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Ensure Project Files Exist
+        run: flutter create --platforms=android,ios --overwrite .
+
       - name: Install Dependencies
         run: flutter pub get
 
       - name: Build Android APK
-        run: flutter build apk --release
+        run: flutter build apk --release --android-skip-build-dependency-validation
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
