@@ -26,9 +26,10 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Setup Bundler and CocoaPods Wrapper
+      - name: Clean Pods and Run Pod Install
         run: |
           cd ios
+          rm -rf Pods Podfile.lock
           gem install bundler
           bundle install
           
@@ -39,6 +40,8 @@ jobs:
           echo 'bundle exec pod "$@"' >> ~/.local/bin/pod
           chmod +x ~/.local/bin/pod
           echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+          bundle exec pod install --repo-update
 
       - name: Build iOS Release (Unsigned)
         run: flutter build ios --release --no-codesign --no-pub
