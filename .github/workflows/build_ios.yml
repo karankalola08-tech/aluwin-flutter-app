@@ -26,12 +26,19 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Setup Bundler and CocoaPods
+      - name: Setup Bundler and CocoaPods Wrapper
         run: |
           cd ios
           gem install bundler
           bundle install
-          bundle exec pod install --repo-update
+          
+          # Create a global pod wrapper to force Flutter to use bundle exec pod (CocoaPods 1.15.2)
+          mkdir -p ~/.local/bin
+          echo '#!/bin/bash' > ~/.local/bin/pod
+          echo 'cd "$(git rev-parse --show-toplevel)/ios" || cd ios' >> ~/.local/bin/pod
+          echo 'bundle exec pod "$@"' >> ~/.local/bin/pod
+          chmod +x ~/.local/bin/pod
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Build iOS Release (Unsigned)
         run: flutter build ios --release --no-codesign --no-pub
