@@ -23,18 +23,15 @@ jobs:
           flutter-version: '3.19.6'
           cache: true
 
-      - name: Install Stable CocoaPods
-        run: |
-          sudo gem uninstall cocoapods -aIx || true
-          sudo gem install cocoapods -v 1.15.2
-
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Run Pod Install Explicitly
+      - name: Setup Bundler and CocoaPods
         run: |
           cd ios
-          pod install --repo-update
+          gem install bundler
+          bundle install
+          bundle exec pod install --repo-update
 
       - name: Build iOS Release (Unsigned)
         run: flutter build ios --release --no-codesign --no-pub
