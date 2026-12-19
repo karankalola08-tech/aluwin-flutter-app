@@ -10,24 +10,42 @@ project 'Runner', {
   'Profile' => :profile,
 }
 
+def flutter_root
+  generated_xcode_build_settings_path = File.expand_path(File.join('..', 'Flutter', 'Generated.xcconfig'), __FILE__)
+  if File.exist?(generated_xcode_build_settings_path)
+    File.foreach(generated_xcode_build_settings_path) do |line|
+      matches = line.match(/FLUTTER_ROOT\s*=\s*(.*)/)
+      if matches
+        path = matches[1].strip
+        unless RUBY_PLATFORM =~ /darwin|linux/ && path.include?(':\\')
+          return path
+        end
+      end
+    end
+  end
+  if ENV['FLUTTER_ROOT']
+    return ENV['FLUTTER_ROOT']
+  end
+  raise "FLUTTER_ROOT not found."
+end
+
+require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+
+# Safe override of flutter_additional_ios_build_settings to prevent nil crashes
+def flutter_additional_ios_build_settings(target)
+  return unless target && target.respond_to?(:build_configurations) && target.build_configurations
+  target.build_configurations.each do |config|
+    config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+  end
+end
+
+flutter_ios_podfile_setup
+
 target 'Runner' do
   use_frameworks!
   use_modular_headers!
 
-  # Install Flutter framework directly
-  pod 'Flutter', :path => 'Flutter'
-
-  # Install plugins directly from symlinks without relying on crashing podhelper
-  plugin_path = File.expand_path(File.join('.symlinks', 'plugins'), __FILE__)
-  if File.directory?(plugin_path)
-    Dir.entries(plugin_path).each do |plugin|
-      next if plugin == '.' || plugin == '..'
-      ios_path = File.join(plugin_path, plugin, 'ios')
-      if File.directory?(ios_path)
-        pod plugin, :path => File.join('.symlinks', 'plugins', plugin, 'ios')
-      end
-    end
-  end
+  flutter_install_all_ios_pods File.dirname(__FILE__)
 end
 
 post_install do |installer|
@@ -37,6 +55,11 @@ post_install do |installer|
         target.build_configurations.each do |config|
           config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
         end
+      end
+      begin
+        flutter_additional_ios_build_settings(target)
+      rescue => e
+        # Safely ignore
       end
     end
   end
