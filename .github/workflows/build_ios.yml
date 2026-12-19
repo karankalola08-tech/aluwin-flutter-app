@@ -26,8 +26,13 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
+      - name: Run Pod Install Explicitly
+        run: |
+          cd ios
+          pod install --repo-update
+
       - name: Build iOS Release (Unsigned)
-        run: flutter build ios --release --no-codesign
+        run: flutter build ios --release --no-codesign --no-pub
 
       - name: Package IPA
         run: |
