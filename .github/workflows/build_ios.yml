@@ -11,6 +11,8 @@ jobs:
   build-ios:
     name: Build iOS IPA
     runs-on: macos-latest
+    env:
+      COCOAPODS_DISABLE_MASTER_REPO_ACCESS: "true"
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -23,9 +25,6 @@ jobs:
 
       - name: Install Dependencies
         run: flutter pub get
-
-      - name: Increase Git Buffer Size for CocoaPods
-        run: git config --global http.postBuffer 524288000
 
       - name: Build iOS Release (Unsigned)
         run: flutter build ios --release --no-codesign
