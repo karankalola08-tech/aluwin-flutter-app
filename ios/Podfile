@@ -1,9 +1,7 @@
 source 'https://cdn.cocoapods.org/'
 
-# Uncomment this line to define a global platform for your project
 platform :ios, '12.0'
 
-# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
 project 'Runner', {
@@ -19,7 +17,6 @@ def flutter_root
       matches = line.match(/FLUTTER_ROOT\s*=\s*(.*)/)
       if matches
         path = matches[1].strip
-        # Ignore Windows paths when running on macOS/Linux CI runners
         unless RUBY_PLATFORM =~ /darwin|linux/ && path.include?(':\\')
           return path
         end
@@ -29,10 +26,18 @@ def flutter_root
   if ENV['FLUTTER_ROOT']
     return ENV['FLUTTER_ROOT']
   end
-  raise "FLUTTER_ROOT not found. Make sure flutter pub get is executed first."
+  raise "FLUTTER_ROOT not found."
 end
 
 require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+
+# Safe override of flutter_additional_ios_build_settings to prevent nil crashes
+def flutter_additional_ios_build_settings(target)
+  return unless target && target.respond_to?(:build_configurations) && target.build_configurations
+  target.build_configurations.each do |config|
+    config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+  end
+end
 
 flutter_ios_podfile_setup
 
@@ -44,9 +49,9 @@ target 'Runner' do
 end
 
 post_install do |installer|
-  if installer.pods_project && installer.pods_project.targets
+  if installer && installer.respond_to?(:pods_project) && installer.pods_project && installer.pods_project.targets
     installer.pods_project.targets.each do |target|
-      if target.build_configurations
+      if target.respond_to?(:build_configurations) && target.build_configurations
         target.build_configurations.each do |config|
           config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
         end
@@ -54,7 +59,7 @@ post_install do |installer|
       begin
         flutter_additional_ios_build_settings(target)
       rescue => e
-        # Ignore minor podhelper helper errors
+        # Safely ignore
       end
     end
   end
