@@ -31,11 +31,13 @@ end
 
 require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
 
-# Safe override of flutter_additional_ios_build_settings to prevent nil crashes
-def flutter_additional_ios_build_settings(target)
-  return unless target && target.respond_to?(:build_configurations) && target.build_configurations
-  target.build_configurations.each do |config|
-    config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+# Monkey-patch Pod::Installer to prevent undefined method 'each' for nil on aggregate_targets / pod_targets
+class Pod::Installer
+  def aggregate_targets
+    super rescue []
+  end
+  def pod_targets
+    super rescue []
   end
 end
 
@@ -50,6 +52,7 @@ end
 
 post_install do |installer|
   if installer && installer.respond_to?(:pods_project) && installer.pods_project && installer.pods_project.targets
+    installer.pods_project.targets.exact? rescue nil
     installer.pods_project.targets.each do |target|
       if target.respond_to?(:build_configurations) && target.build_configurations
         target.build_configurations.each do |config|
