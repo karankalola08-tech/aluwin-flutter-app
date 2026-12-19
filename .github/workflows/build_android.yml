@@ -11,9 +11,6 @@ jobs:
   build-android:
     name: Build Android Release APK
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./flutter_aluwin_app
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -40,4 +37,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AluwinSolution-Android-APK
-          path: flutter_aluwin_app/build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
