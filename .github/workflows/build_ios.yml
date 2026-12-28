@@ -1,0 +1,42 @@
+name: Build iOS IPA Package
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: |
+          cd flutter_ios
+          flutter pub get
+
+      - name: Build iOS App (No Code Signing)
+        run: |
+          cd flutter_ios
+          flutter build ios --no-codesign --release
+
+      - name: Package .IPA File
+        run: |
+          cd flutter_ios/build/ios/iphoneos
+          mkdir -p Payload
+          cp -r Runner.app Payload/
+          zip -r AluwinSolution.ipa Payload
+
+      - name: Upload .IPA Artifact to GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: AluwinSolution-iOS-IPA
+          path: flutter_ios/build/ios/iphoneos/AluwinSolution.ipa
