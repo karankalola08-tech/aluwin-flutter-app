@@ -19,6 +19,16 @@ class _HomeScreenState extends State<HomeScreen> {
   String _username = '';
   String _designation = '';
 
+  static const List<Map<String, dynamic>> _gridItems = [
+    {'title': 'Camera', 'icon': Icons.camera_alt, 'color': Colors.blue},
+    {'title': 'Att Report', 'icon': Icons.assignment, 'color': Colors.indigo},
+    {'title': 'Product Detail', 'icon': Icons.inventory_2, 'color': Colors.orange},
+    {'title': 'Site Report', 'icon': Icons.note_add, 'color': Colors.teal},
+    {'title': 'Upcoming Plans', 'icon': Icons.alt_route, 'color': Colors.purple},
+    {'title': 'History', 'icon': Icons.history, 'color': Colors.green},
+    {'title': 'Material Report', 'icon': Icons.analytics, 'color': Colors.deepOrange},
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -46,16 +56,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final gridItems = [
-      {'title': 'Camera', 'icon': Icons.camera_alt, 'color': Colors.blue},
-      {'title': 'Att Report', 'icon': Icons.assignment, 'color': Colors.indigo},
-      {'title': 'Product Detail', 'icon': Icons.inventory_2, 'color': Colors.orange},
-      {'title': 'Site Report', 'icon': Icons.note_add, 'color': Colors.teal},
-      {'title': 'Upcoming Plans', 'icon': Icons.alt_route, 'color': Colors.purple},
-      {'title': 'History', 'icon': Icons.history, 'color': Colors.green},
-      {'title': 'Material Report', 'icon': Icons.analytics, 'color': Colors.deepOrange},
-    ];
-
     return Scaffold(
       backgroundColor: const Color(0xFFEFF1FF),
       appBar: AppBar(
@@ -100,9 +100,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisSpacing: 16,
                 childAspectRatio: 1.1,
               ),
-              itemCount: gridItems.length,
+              itemCount: _gridItems.length,
               itemBuilder: (context, index) {
-                final item = gridItems[index];
+                final item = _gridItems[index];
                 return Card(
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   elevation: 4,
@@ -155,17 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Navigator.push(context, MaterialPageRoute(builder: (_) => const MaterialReportScreen()));
         break;
       default:
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${gridItems[index]['title']} selected')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${_gridItems[index]['title']} selected')));
     }
   }
-
-  final gridItems = [
-    {'title': 'Camera', 'icon': Icons.camera_alt, 'color': Colors.blue},
-    {'title': 'Att Report', 'icon': Icons.assignment, 'color': Colors.indigo},
-    {'title': 'Product Detail', 'icon': Icons.inventory_2, 'color': Colors.orange},
-    {'title': 'Site Report', 'icon': Icons.note_add, 'color': Colors.teal},
-    {'title': 'Upcoming Plans', 'icon': Icons.alt_route, 'color': Colors.purple},
-    {'title': 'History', 'icon': Icons.history, 'color': Colors.green},
-    {'title': 'Material Report', 'icon': Icons.analytics, 'color': Colors.deepOrange},
-  ];
 }

@@ -44,7 +44,7 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(12),
                     child: DataTable(
-                      headingRowColor: MaterialStateProperty.all(const Color(0xFF11369E)),
+                      headingRowColor: WidgetStateProperty.all(const Color(0xFF11369E)),
                       columns: const [
                         DataColumn(label: Text('User', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
                         DataColumn(label: Text('Date', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
