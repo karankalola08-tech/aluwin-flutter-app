@@ -18,11 +18,17 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Ensure iOS Project Configuration
+      - name: Ensure iOS Project & Development Team Config
         run: |
           cd flutter_ios
           flutter create --platforms=ios .
           flutter pub get
+          mkdir -p ios/Flutter
+          echo "DEVELOPMENT_TEAM=0000000000" >> ios/Flutter/Release.xcconfig
+          echo "CODE_SIGNING_ALLOWED=NO" >> ios/Flutter/Release.xcconfig
+          echo "CODE_SIGNING_REQUIRED=NO" >> ios/Flutter/Release.xcconfig
+          echo "CODE_SIGN_IDENTITY=" >> ios/Flutter/Release.xcconfig
+          echo "DEVELOPMENT_TEAM=0000000000" >> ios/Flutter/Generated.xcconfig
 
       - name: Build iOS App (Release Unsigned)
         run: |
