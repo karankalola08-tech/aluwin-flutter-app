@@ -18,26 +18,37 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Ensure Complete iOS Xcode Project Configuration
+      - name: Ensure iOS Project & Pods
         run: |
           cd flutter_ios
           flutter create --platforms=ios .
           flutter pub get
+          cd ios
+          pod install
 
-      - name: Build iOS App (No Code Signing)
+      - name: Build Unsigned iOS App
         run: |
           cd flutter_ios
-          flutter build ios --no-codesign --release
+          xcodebuild -workspace ios/Runner.xcworkspace \
+                     -scheme Runner \
+                     -configuration Release \
+                     -sdk iphoneos \
+                     -derivedDataPath build \
+                     CODE_SIGNING_ALLOWED=NO \
+                     CODE_SIGNING_REQUIRED=NO \
+                     CODE_SIGN_IDENTITY="" \
+                     PROVISIONING_PROFILE_SPECIFIER=""
 
       - name: Package .IPA File
         run: |
-          cd flutter_ios/build/ios/iphoneos
-          mkdir -p Payload
-          cp -r Runner.app Payload/
+          cd flutter_ios
+          mkdir -p build/IPA/Payload
+          cp -r build/Build/Products/Release-iphoneos/Runner.app build/IPA/Payload/
+          cd build/IPA
           zip -r AluwinSolution.ipa Payload
 
       - name: Upload .IPA Artifact to GitHub
         uses: actions/upload-artifact@v4
         with:
           name: AluwinSolution-iOS-IPA
-          path: flutter_ios/build/ios/iphoneos/AluwinSolution.ipa
+          path: flutter_ios/build/IPA/AluwinSolution.ipa
