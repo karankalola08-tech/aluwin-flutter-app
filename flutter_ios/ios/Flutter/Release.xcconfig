@@ -1,8 +1,0 @@
-#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
-#include "Generated.xcconfig"
-
-DEVELOPMENT_TEAM=0000000000
-CODE_SIGNING_ALLOWED=NO
-CODE_SIGNING_REQUIRED=NO
-CODE_SIGN_IDENTITY=
-PROVISIONING_PROFILE_SPECIFIER=
