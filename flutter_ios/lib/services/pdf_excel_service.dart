@@ -37,7 +37,7 @@ class PdfExcelService {
         margin: const pw.EdgeInsets.all(24),
         header: (pw.Context context) {
           return pw.Column(
-            cross: pw.CrossAxisAlignment.center,
+            crossAxisAlignment: pw.CrossAxisAlignment.center,
             children: [
               pw.Text('ALUWIN SOLUTION', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold, color: PdfColors.blue900)),
               pw.SizedBox(height: 4),
