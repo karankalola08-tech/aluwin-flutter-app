@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(width: 12),
                 Column(
-                  cross: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(_username, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF11369E))),
                     Text(_designation, style: const TextStyle(fontSize: 12, color: Colors.black54)),
