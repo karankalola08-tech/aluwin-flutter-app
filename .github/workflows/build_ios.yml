@@ -84,7 +84,9 @@ jobs:
           echo "CODE_SIGNING_ALLOWED=NO" >> Flutter/Release.xcconfig
           echo "CODE_SIGNING_REQUIRED=NO" >> Flutter/Release.xcconfig
           echo "CODE_SIGN_IDENTITY=" >> Flutter/Release.xcconfig
+          echo "ENABLE_USER_SCRIPT_SANDBOXING=NO" >> Flutter/Release.xcconfig
           echo "DEVELOPMENT_TEAM=0000000000" >> Flutter/Generated.xcconfig
+          echo "ENABLE_USER_SCRIPT_SANDBOXING=NO" >> Flutter/Generated.xcconfig
 
       - name: Install CocoaPods
         run: |
