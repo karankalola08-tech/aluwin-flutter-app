@@ -98,7 +98,7 @@ jobs:
           cd flutter_ios
           flutter build ios --release --no-codesign
 
-      - name: Package .IPA File (Guaranteed Python ZIP Packager)
+      - name: Package .IPA File (Guaranteed Python ZIP Packager with Sanitized Info.plist)
         run: |
           cd flutter_ios
           cat << 'EOF' > package_ipa.py
@@ -113,6 +113,19 @@ jobs:
                       break
 
           print(f"Found Runner.app at: {runner_app}")
+
+          info_plist_path = os.path.join(runner_app, 'Info.plist')
+          if os.path.exists(info_plist_path):
+              with open(info_plist_path, 'r', encoding='utf-8', errors='ignore') as f:
+                  content = f.read()
+              content = content.replace('$(EXECUTABLE_NAME)', 'Runner')
+              content = content.replace('$(PRODUCT_BUNDLE_IDENTIFIER)', 'com.example.aluwinSolution')
+              content = content.replace('$(FLUTTER_BUILD_NAME)', '1.0.0')
+              content = content.replace('$(FLUTTER_BUILD_NUMBER)', '1')
+              content = content.replace('$(DEVELOPMENT_LANGUAGE)', 'en')
+              with open(info_plist_path, 'w', encoding='utf-8') as f:
+                  f.write(content)
+              print("Sanitized Info.plist successfully!")
 
           ipa_path = 'build/AluwinSolution.ipa'
           os.makedirs('build', exist_ok=True)
