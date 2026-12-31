@@ -98,19 +98,43 @@ jobs:
           cd flutter_ios
           flutter build ios --release --no-codesign
 
-      - name: Package .IPA File
+      - name: Package .IPA File (Guaranteed Python ZIP Packager)
         run: |
           cd flutter_ios
-          rm -rf build/ipa_payload
-          mkdir -p build/ipa_payload/Payload
-          RUNNER_APP_PATH=$(find build -name "Runner.app" -type d | head -n 1)
-          echo "Found Runner.app at: $RUNNER_APP_PATH"
-          cp -R "$RUNNER_APP_PATH" build/ipa_payload/Payload/
-          cd build/ipa_payload
-          zip -r -y AluwinSolution.ipa Payload
+          cat << 'EOF' > package_ipa.py
+          import os
+          import zipfile
+
+          runner_app = None
+          for root, dirs, files in os.walk('build/ios'):
+              for d in dirs:
+                  if d == 'Runner.app':
+                      runner_app = os.path.join(root, d)
+                      break
+
+          print(f"Found Runner.app at: {runner_app}")
+
+          ipa_path = 'build/AluwinSolution.ipa'
+          os.makedirs('build', exist_ok=True)
+
+          with zipfile.ZipFile(ipa_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+              for root, dirs, files in os.walk(runner_app):
+                  for file in files:
+                      abs_file = os.path.join(root, file)
+                      rel_file = os.path.relpath(abs_file, os.path.dirname(runner_app))
+                      arcname = os.path.join('Payload', rel_file)
+                      zipf.write(abs_file, arcname)
+
+          print("IPA Packaging Successful! ZIP Contents check:")
+          with zipfile.ZipFile(ipa_path, 'r') as zipf:
+              for name in zipf.namelist()[:10]:
+                  print("  -", name)
+          EOF
+
+          python3 package_ipa.py
 
       - name: Upload .IPA Artifact to GitHub
         uses: actions/upload-artifact@v4
         with:
           name: AluwinSolution-iOS-IPA
-          path: flutter_ios/build/ipa_payload/AluwinSolution.ipa
+          path: flutter_ios/build/AluwinSolution.ipa
